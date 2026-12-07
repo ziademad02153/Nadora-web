@@ -175,9 +175,31 @@ async function run() {
   assert("Negative: Non-existent route -> 404", notFound.status === 404, `got ${notFound.status}`);
 
   const t0 = Date.now();
-  await fetch(`${BASE}/`);
+  const perfRes = await fetch(`${BASE}/`);
   const elapsed = Date.now() - t0;
   assert(`Performance: Homepage responds < 1000ms (${elapsed}ms)`, elapsed < 1000);
+
+  // 8. SEO & Security Headers Verification
+  assert("Security Header: X-Content-Type-Options = nosniff", perfRes.headers.get("x-content-type-options") === "nosniff");
+  assert("Security Header: X-Frame-Options = SAMEORIGIN", perfRes.headers.get("x-frame-options") === "SAMEORIGIN");
+
+  const sitemapRes = await fetch(`${BASE}/sitemap.xml`);
+  const sitemapText = await sitemapRes.text();
+  assert("SEO: /sitemap.xml returns 200 with nadora-eg.com", sitemapRes.status === 200 && sitemapText.includes("https://www.nadora-eg.com"));
+
+  const robotsRes = await fetch(`${BASE}/robots.txt`);
+  const robotsText = await robotsRes.text();
+  assert("SEO: /robots.txt returns 200 with Sitemap", robotsRes.status === 200 && robotsText.includes("Sitemap:"));
+
+  assert("SEO: Homepage has OpenGraph & JSON-LD schema", homeHtml.includes("og:title") && homeHtml.includes("application/ld+json"));
+
+  const chatRes = await fetch(`${BASE}/api/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ messages: [{ role: "user", content: "سعر جل نادورا كام؟" }] }),
+  });
+  const chatJson = await chatRes.json();
+  assert("AI Chat: /api/chat responds 200 without leaking prices", chatRes.status === 200 && Boolean(chatJson.reply) && !chatJson.reply.includes("170"));
 
   console.log(`\nSUMMARY: ${passed} passed, ${failed} failed (total ${passed + failed})`);
   if (failed > 0) process.exit(1);

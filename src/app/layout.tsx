@@ -20,14 +20,42 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.nadora-eg.com"),
   title: "NadoRa | نادورا — نظافة الجيل القادم، اليوم",
   description:
-    "نادورا من نادوفا للتجارة والصناعة — جل غسالات الأطباق 2 في 1 (منظف وملمع) وملح غسالة الأطباق عالي النقاء وبرائحة الليمون.",
+    "نادورا من نادوفا للتجارة والصناعة — جل غسالات الأطباق 2 في 1 (منظف وملمع بديل الكبسولات والبودر) وملح غسالة الأطباق عالي النقاء وبرائحة الليمون.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "ar_EG",
+    url: "https://www.nadora-eg.com",
+    siteName: "NadoRa | نادورا",
+    title: "NadoRa | نادورا — نظافة الجيل القادم، اليوم",
+    description:
+      "جل غسالات الأطباق 2 في 1 (منظف وملمع) وملح غسالة الأطباق عالي النقاء من نادوفا للتجارة والصناعة.",
+    images: [
+      {
+        url: "/images/hero-banner.png",
+        width: 1080,
+        height: 1920,
+        alt: "NadoRa Dishwasher Care",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NadoRa | نادورا — نظافة الجيل القادم، اليوم",
+    description:
+      "جل غسالات الأطباق 2 في 1 (منظف وملمع) وملح غسالة الأطباق عالي النقاء.",
+    images: ["/images/hero-banner.png"],
+  },
   keywords: [
     "نادورا",
     "غسالة الاطباق",
-    "مسحوق",
     "جل غسالات اطباق",
+    "بديل الكبسولات",
     "ملح غسالة اطباق",
     "منتجات مصرية",
     "NadoRa",
@@ -47,6 +75,26 @@ export default function RootLayout({
       className={`${cairo.variable} ${outfit.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#F8FAFD] text-[#07112E]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "NadoRa — نادورا",
+              legalName: "نادوفا للتجارة والصناعة ش.ش.و",
+              url: "https://www.nadora-eg.com",
+              logo: "https://www.nadora-eg.com/images/logo-clean.png",
+              contactPoint: {
+                "@type": "ContactPoint",
+                telephone: "+20-1515142920",
+                contactType: "customer service",
+                areaServed: "EG",
+                availableLanguage: ["Arabic", "English"],
+              },
+            }),
+          }}
+        />
         <StoreProvider>
           <Navbar />
           <CartDrawer />
