@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NadoRa — معاينة آيفون 16</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #0f1f47, #050E26);
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #fff;
+      gap: 16px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+    }
+    .toolbar button {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .toolbar button.active, .toolbar button:hover {
+      background: #F5C438;
+      color: #050E26;
+      border-color: #F5C438;
+    }
+    .iphone-frame {
+      position: relative;
+      background: #111318;
+      border-radius: 54px;
+      padding: 14px;
+      box-shadow:
+        0 0 0 3px #3a3f4b,
+        0 0 0 6px #181a20,
+        0 30px 70px rgba(0, 0, 0, 0.7);
+      transition: width 0.25s ease, height 0.25s ease;
+    }
+    .dynamic-island {
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 118px;
+      height: 32px;
+      background: #000;
+      border-radius: 999px;
+      z-index: 20;
+      pointer-events: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 42px;
+      overflow: hidden;
+      background: #050E26;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    .home-bar {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 130px;
+      height: 5px;
+      background: rgba(255,255,255,0.35);
+      border-radius: 999px;
+      z-index: 20;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="active" onclick="setSize(393, 852, this)">iPhone 16 (393×852)</button>
+    <button onclick="setSize(440, 956, this)">iPhone 16 Pro Max (440×956)</button>
+    <button onclick="setSize(360, 780, this)">Android (360×780)</button>
+  </div>
+
+  <div id="phone" class="iphone-frame" style="width: 421px; height: 880px;">
+    <div class="dynamic-island"></div>
+    <div class="screen">
+      <iframe src="/" title="NadoRa Mobile Preview"></iframe>
+    </div>
+    <div class="home-bar"></div>
+  </div>
+
+  <script>
+    function setSize(w, h, btn) {
+      const phone = document.getElementById('phone');
+      phone.style.width = (w + 28) + 'px';
+      phone.style.height = (h + 28) + 'px';
+      document.querySelectorAll('.toolbar button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
