@@ -173,6 +173,19 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
               return { ...p, stock: live.availableQuantity };
             })
           );
+          setCart((prev) =>
+            prev
+              .map((item) => {
+                const live = data.stock[item.product.sku];
+                if (!live) return item;
+                const maxQty = Math.max(0, live.availableQuantity);
+                return {
+                  product: { ...item.product, stock: maxQty },
+                  quantity: Math.min(item.quantity, maxQty),
+                };
+              })
+              .filter((item) => item.quantity > 0)
+          );
         }
       })
       .catch(() => {});
