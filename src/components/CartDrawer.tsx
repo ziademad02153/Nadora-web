@@ -153,7 +153,8 @@ export default function CartDrawer() {
                             </span>
                             <button
                               onClick={() => updateQty(product.id, quantity + 1)}
-                              className="p-1.5 text-[#0C235B] hover:bg-[#F6F8FC] rounded-lg cursor-pointer"
+                              disabled={quantity >= product.stock}
+                              className="p-1.5 text-[#0C235B] hover:bg-[#F6F8FC] rounded-lg cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
                               aria-label="Increase quantity"
                             >
                               <Plus className="h-3.5 w-3.5" />

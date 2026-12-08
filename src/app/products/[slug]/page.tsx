@@ -131,8 +131,9 @@ export default function ProductDetailPage() {
                 {qty}
               </span>
               <button
-                onClick={() => setQty((q) => q + 1)}
-                className="p-3 text-[#050E26] hover:bg-[#F8FAFD] rounded-xl cursor-pointer"
+                onClick={() => setQty((q) => Math.min(product.stock || 1, q + 1))}
+                disabled={qty >= product.stock}
+                className="p-3 text-[#050E26] hover:bg-[#F8FAFD] rounded-xl cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
                 aria-label="Increase"
               >
                 <Plus className="h-4 w-4" />

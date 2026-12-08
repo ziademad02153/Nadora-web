@@ -209,16 +209,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   );
 
   const addToCart = useCallback((product: Product, qty = 1) => {
+    if (product.stock <= 0) return;
     setCart((prev) => {
       const existing = prev.find((i) => i.product.id === product.id);
       if (existing) {
+        const capped = Math.min(product.stock, existing.quantity + qty);
         return prev.map((i) =>
-          i.product.id === product.id
-            ? { ...i, quantity: i.quantity + qty }
-            : i
+          i.product.id === product.id ? { ...i, quantity: capped } : i
         );
       }
-      return [...prev, { product, quantity: qty }];
+      return [...prev, { product, quantity: Math.min(product.stock, qty) }];
     });
     setIsCartOpen(true);
   }, []);
@@ -230,7 +230,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }
     setCart((prev) =>
       prev.map((i) =>
-        i.product.id === productId ? { ...i, quantity: qty } : i
+        i.product.id === productId
+          ? { ...i, quantity: Math.min(i.product.stock, qty) }
+          : i
       )
     );
   }, []);
