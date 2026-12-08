@@ -160,6 +160,22 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       // Ignore storage errors
     }
     setHydrated(true);
+
+    // Sync live Bosta warehouse stock so out-of-stock SKUs are marked automatically
+    fetch("/api/bosta/stock")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.ok && data?.stock) {
+          setProducts((prev) =>
+            prev.map((p) => {
+              const live = data.stock[p.sku];
+              if (!live) return p;
+              return { ...p, stock: live.availableQuantity };
+            })
+          );
+        }
+      })
+      .catch(() => {});
   }, []);
 
   // Sync HTML dir & lang

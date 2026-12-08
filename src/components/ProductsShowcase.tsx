@@ -146,10 +146,17 @@ export default function ProductsShowcase() {
                   </Link>
                   <button
                     onClick={() => addToCart(product, 1)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#050E26] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#1FA44B] cursor-pointer"
+                    disabled={product.stock <= 0}
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
+                      product.stock <= 0
+                        ? "bg-[#E5EAF2] text-[#55637A] cursor-not-allowed"
+                        : "bg-[#050E26] text-white hover:bg-[#1FA44B] cursor-pointer"
+                    }`}
                   >
-                    <Plus className="h-3.5 w-3.5" />
-                    <span>{t.shop.addToCart}</span>
+                    {product.stock > 0 && <Plus className="h-3.5 w-3.5" />}
+                    <span>
+                      {product.stock <= 0 ? "نفدت الكمية" : t.shop.addToCart}
+                    </span>
                   </button>
                 </div>
               </div>

@@ -141,9 +141,16 @@ export default function ProductDetailPage() {
 
             <button
               onClick={() => addToCart(product, qty)}
-              className="w-full sm:flex-1 rounded-2xl bg-[#050E26] px-8 py-4 text-sm font-extrabold text-white shadow-lg shadow-[#050E26]/20 transition hover:bg-[#1FA44B] cursor-pointer"
+              disabled={product.stock <= 0}
+              className={`w-full sm:flex-1 rounded-2xl px-8 py-4 text-sm font-extrabold shadow-lg transition ${
+                product.stock <= 0
+                  ? "bg-[#E5EAF2] text-[#55637A] shadow-none cursor-not-allowed"
+                  : "bg-[#050E26] text-white shadow-[#050E26]/20 hover:bg-[#1FA44B] cursor-pointer"
+              }`}
             >
-              {t.shop.addToCart} — {product.price * qty} {t.shop.egp}
+              {product.stock <= 0
+                ? "نفدت الكمية حالياً"
+                : `${t.shop.addToCart} — ${product.price * qty} ${t.shop.egp}`}
             </button>
           </div>
 
