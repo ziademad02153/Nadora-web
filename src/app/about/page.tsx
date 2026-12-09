@@ -22,7 +22,7 @@ export default function AboutPage() {
       title: lang === "ar" ? "حماية الغسالة أولاً" : "Machine Protection",
       desc:
         lang === "ar"
-          ? "ملح نقي 100% يمنع التجيير ويحافظ على سنسور وسخان الغسالة بأطول عمر."
+          ? "ملح نقي 100% يمنع التجيير ويحافظ على الغسالة والأطباق من التجيير بأطول عمر."
           : "100% pure salt crystals protecting internal heaters, pipes, and brine sensors.",
     },
     {

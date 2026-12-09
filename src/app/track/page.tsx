@@ -23,7 +23,7 @@ export default function TrackOrderPage() {
     const map: Record<OrderStatus, { ar: string; en: string }> = {
       pending: { ar: "قيد المراجعة", en: "Pending Review" },
       confirmed: { ar: "تم التأكيد", en: "Confirmed" },
-      shipped_bosta: { ar: "تم الشحن عبر بوسطة", en: "Shipped via Bosta" },
+      shipped_bosta: { ar: "تم الشحن", en: "Shipped" },
       delivered: { ar: "تم التسليم", en: "Delivered" },
       cancelled: { ar: "ملغي", en: "Cancelled" },
     };
@@ -52,7 +52,7 @@ export default function TrackOrderPage() {
       <div className="text-center mb-10">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0C235B]/8 px-3.5 py-1 text-xs font-extrabold text-[#0C235B]">
           <Truck className="h-3.5 w-3.5 text-[#1F9D45]" />
-          {lang === "ar" ? "تتبع شحنة بوسطة" : "BOSTA ORDER TRACKING"}
+          {lang === "ar" ? "تتبع شحنتك" : "ORDER TRACKING"}
         </span>
         <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#0C235B]">
           {t.nav.track}
@@ -126,7 +126,7 @@ export default function TrackOrderPage() {
             </div>
             <div className="rounded-2xl bg-[#F6F8FC] p-4">
               <p className="text-xs font-bold text-[#55637A]">
-                {lang === "ar" ? "رقم تتبع بوسطة" : "Bosta Tracking #"}
+                {lang === "ar" ? "رقم تتبع الشحنة" : "Bosta Tracking #"}
               </p>
               <p className="mt-1 font-latin font-extrabold text-[#0C235B]">
                 {match.bostaTrackingNumber ? (
@@ -164,7 +164,7 @@ export default function TrackOrderPage() {
               },
               {
                 icon: Truck,
-                label: lang === "ar" ? "مع بوسطة" : "With Bosta",
+                label: lang === "ar" ? "مع شركة الشحن" : "With Carrier",
                 active:
                   match.status === "shipped_bosta" ||
                   match.status === "delivered",

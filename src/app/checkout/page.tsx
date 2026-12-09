@@ -335,7 +335,7 @@ export default function CheckoutPage() {
     const waText = encodeURIComponent(
       `مرحباً نادورا، تم تأكيد طلبي رقم ${completedOrder.orderNumber}${
         completedOrder.bostaTrackingNumber
-          ? `\nرقم تتبع بوسطة: ${completedOrder.bostaTrackingNumber}`
+          ? `\nرقم تتبع الشحنة: ${completedOrder.bostaTrackingNumber}`
           : ""
       }\nالاسم: ${completedOrder.firstName} ${completedOrder.lastName}\nالموبايل: ${
         completedOrder.phone
@@ -365,8 +365,8 @@ export default function CheckoutPage() {
           <div>
             <p className="text-xs font-extrabold uppercase tracking-wider text-[#1FA44B]">
               {lang === "ar"
-                ? "تم تسجيل الطلب وإرساله لمخزن بوسطة فوراً"
-                : "ORDER DISPATCHED TO BOSTA"}
+                ? "تم تسجيل الطلب وإرساله للتجهيز والشحن فوراً"
+                : "ORDER CONFIRMED FOR SHIPPING"}
             </p>
             <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#050E26]">
               {lang === "ar"
@@ -375,7 +375,7 @@ export default function CheckoutPage() {
             </h1>
             <p className="mt-2 text-sm text-[#55637A]">
               {lang === "ar"
-                ? "تم إرسال طلبك أوتوماتيكياً لمخزن بوسطة للتجهيز والشحن خلال 1–3 أيام عمل."
+                ? "تم إرسال طلبك أوتوماتيكياً للتجهيز والشحن خلال 1–3 أيام عمل."
                 : "Your order has been sent directly to Bosta Fulfillment for delivery within 1–3 business days."}
             </p>
           </div>
@@ -384,7 +384,7 @@ export default function CheckoutPage() {
             {completedOrder.bostaTrackingNumber && (
               <div className="flex items-center justify-between border-b border-[#E5EAF2] pb-2.5">
                 <span className="text-[#55637A]">
-                  {lang === "ar" ? "رقم تتبع بوسطة:" : "Bosta Tracking #:"}
+                  {lang === "ar" ? "رقم تتبع الشحنة:" : "Bosta Tracking #:"}
                 </span>
                 <span className="font-latin font-extrabold text-[#1FA44B]">
                   {completedOrder.bostaTrackingNumber}
@@ -434,7 +434,7 @@ export default function CheckoutPage() {
                 className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#050E26] px-6 py-4 text-sm font-extrabold text-[#F5C438] shadow-lg hover:opacity-95"
               >
                 <Truck className="h-4 w-4" />
-                <span>تتبع شحنتك مباشرة على بوسطة</span>
+                <span>تتبع شحنتك مباشرة</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             )}
@@ -471,8 +471,8 @@ export default function CheckoutPage() {
         <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#1FA44B]">
           <ShieldCheck className="h-4 w-4" />
           {lang === "ar"
-            ? "ربط مباشر مع مخزن بوسطة • الدفع عند الاستلام"
-            : "DIRECT BOSTA FULFILLMENT • CASH ON DELIVERY"}
+            ? "شحن سريع • الدفع عند الاستلام"
+            : "FAST SHIPPING • CASH ON DELIVERY"}
         </span>
         <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#050E26]">
           {lang === "ar" ? "إتمام الطلب والشحن" : "Checkout"}
@@ -636,13 +636,13 @@ export default function CheckoutPage() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg font-extrabold text-[#050E26]">
                   {lang === "ar"
-                    ? "2. عنوان التوصيل الرسمي (بوسطة)"
-                    : "2. Official Bosta Delivery Address"}
+                    ? "2. عنوان التوصيل"
+                    : "2. Delivery Address"}
                 </h2>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#1FA44B]/10 px-3 py-1 text-xs font-bold text-[#1FA44B]">
                   <Truck className="h-3.5 w-3.5" />
                   {liveZonesLoaded
-                    ? "مناطق بوسطة الرسمية • 1–3 أيام"
+                    ? "1–3 أيام"
                     : "توصيل 1–3 أيام عمل"}
                 </span>
               </div>
@@ -928,8 +928,8 @@ export default function CheckoutPage() {
               >
                 {submitting
                   ? lang === "ar"
-                    ? "جاري تسجيل الشحنة في بوسطة..."
-                    : "Dispatching to Bosta..."
+                    ? "جاري تأكيد الطلب..."
+                    : "Confirming order..."
                   : lang === "ar"
                   ? `تأكيد الطلب والشحن — ${total} ج.م`
                   : `Confirm & Ship — ${total} EGP`}

@@ -11,9 +11,11 @@ interface ChatMessage {
 }
 
 const QUICK_QUESTIONS = [
-  "إيه هي أسعار المنتجات؟",
-  "طريقة استخدام جل نادورا؟",
-  "تفاصيل الشحن والدفع؟",
+  "إيه هي منتجات نادورا؟",
+  "العبوة بتكفي كام غسلة؟",
+  "أشتري المجموعة ولا الجل لوحده؟",
+  "ينفع لغسالات إيه؟",
+  "نادورا متوفرة فين وإزاي أطلب؟",
 ];
 
 export default function NadoraChatWidget() {
@@ -62,7 +64,7 @@ export default function NadoraChatWidget() {
           role: "assistant",
           content:
             data.reply ||
-            "عذراً، حدث خطأ مؤقت. يمكنك التواصل معنا عبر واتساب.",
+            "السؤال ده محتاج حد من الفريق، تقدر تتواصل معانا على واتساب نادورا: 01515142920",
         },
       ]);
     } catch {
@@ -70,7 +72,8 @@ export default function NadoraChatWidget() {
         ...prev,
         {
           role: "assistant",
-          content: "تعذر الاتصال بالمساعد الآن. حاول مرة أخرى.",
+          content:
+            "السؤال ده محتاج حد من الفريق، تقدر تتواصل معانا على واتساب نادورا: 01515142920",
         },
       ]);
     } finally {
@@ -87,21 +90,26 @@ export default function NadoraChatWidget() {
         whileTap={{ scale: 0.92 }}
         transition={{ type: "spring", stiffness: 320, damping: 18 }}
         aria-label="مساعد نادورا الذكي"
-        className="fixed bottom-5 start-5 z-50 flex h-14 w-28 items-center justify-center bg-transparent border-0 p-0 shadow-none cursor-pointer focus:outline-none"
+        className="fixed bottom-4 start-5 z-50 flex flex-col items-center justify-center bg-transparent border-0 p-0 shadow-none cursor-pointer focus:outline-none"
         style={{ perspective: 800 }}
       >
-        {!imgError ? (
-          <Image
-            src="/images/nadora-chat-3d.png"
-            alt="NadoRa AI"
-            fill
-            sizes="112px"
-            className="object-contain drop-shadow-[0_10px_18px_rgba(5,14,38,0.5)]"
-            onError={() => setImgError(true)}
-          />
-        ) : (
-          <Bot className="h-9 w-9 text-[#F5C438] drop-shadow-lg" />
-        )}
+        <div className="relative h-12 w-24">
+          {!imgError ? (
+            <Image
+              src="/images/nadora-chat-3d.png"
+              alt="NadoRa AI"
+              fill
+              sizes="96px"
+              className="object-contain drop-shadow-[0_10px_18px_rgba(5,14,38,0.5)]"
+              onError={() => setImgError(true)}
+            />
+          ) : (
+            <Bot className="h-9 w-9 text-[#F5C438] drop-shadow-lg" />
+          )}
+        </div>
+        <span className="mt-0.5 inline-flex items-center gap-1 rounded-full bg-[#050E26] px-2.5 py-0.5 text-[10px] font-extrabold text-[#F5C438] shadow-md ring-1 ring-white/15 whitespace-nowrap">
+          ✨ المساعد الذكي
+        </span>
       </motion.button>
 
       {/* Chat Window */}

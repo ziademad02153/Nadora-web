@@ -17,11 +17,11 @@ export default function FaqPage() {
           },
           {
             q: "لماذا يجب التأكد من وجود ماء في خزان الملح؟",
-            a: "لأن سنسور غسالة الأطباق يقرأ محلول الملح (الملح المذاب في الماء) وليس الملح الجاف، ووجود الملح يضمن عمل الجل بأفضل كفاءة ويمنع التجيير.",
+            a: "لأن غسالة الأطباق تحتاج لمحلول الملح (الملح المذاب في الماء) وليس الملح الجاف، ووجود الملح يضمن عمل الجل بأفضل كفاءة ويمنع التجيير.",
           },
           {
             q: "كم مدة التوصيل وما هي شركة الشحن؟",
-            a: "يتم الشحن عبر شركة بوسطة لجميع محافظات مصر بتكلفة شحن ثابتة، وتصل الشحنة خلال 1 إلى 3 أيام عمل.",
+            a: "يتم الشحن لجميع محافظات مصر بتكلفة شحن ثابتة، وتصل الشحنة خلال 1 إلى 3 أيام عمل.",
           },
           {
             q: "هل يجب إنشاء حساب لإتمام الطلب؟",
@@ -39,7 +39,7 @@ export default function FaqPage() {
           },
           {
             q: "How long does delivery take?",
-            a: "We ship nationwide across Egypt via Bosta at a flat shipping fee, arriving within 1 to 3 business days.",
+            a: "We ship nationwide across Egypt at a flat shipping fee, arriving within 1 to 3 business days.",
           },
           {
             q: "Do I need an account to order?",

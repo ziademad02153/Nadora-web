@@ -80,8 +80,8 @@ export default function CartDrawer() {
               <Truck className="h-4 w-4 text-[#1F9D45] shrink-0" />
               <span>
                 {lang === "ar"
-                  ? "شحن بوسطة سريع لجميع المحافظات (1–3 أيام عمل)"
-                  : "Fast Bosta delivery across all governorates (1–3 business days)"}
+                  ? "شحن سريع لجميع المحافظات (1–3 أيام عمل)"
+                  : "Fast delivery across all governorates (1–3 business days)"}
               </span>
             </div>
 

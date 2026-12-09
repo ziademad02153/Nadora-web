@@ -127,6 +127,18 @@ const SYSTEM_PROMPT = `أنت المساعد الذكي الرسمي لمتجر 
 function getStaticFallbackReply(userText: string): string {
   const q = userText.toLowerCase();
 
+  if (q.includes("منتجات")) {
+    return "منتجات نادورا:\n👈🏻 جل نادورا ٢ في ١ (منظف وملمع): ٧٥٠ مل، بديل الكبسولات والبودر وبيغني عن الملمع.\n✨ ملح نادورا عالي النقاء: ١.٥ كجم، حماية أساسية للغسالة من التجيير والترسبات.\n⚡️ المجموعة (جل + ملح): الثنائي المثالي لأفضل أداء وأطول عمر لغسالة الأطباق.";
+  }
+
+  if (q.includes("لوحده") || q.includes("المجموعة")) {
+    return "الجل لوحده مش كفاية. جل نادورا ٢ في ١ بيغطي المنظف والملمع، لكن الغسالة محتاجة الملح كمان، والملح هو الحاجة الوحيدة اللي لسه محتاجاها مع الجل. عشان كده المجموعة (جل + ملح) هي اللي بتدي الأداء الكامل وأطول عمر لغسالة الأطباق 🤍";
+  }
+
+  if (q.includes("ينفع") || q.includes("غسالات")) {
+    return "ينفع مع أي غسالة أطباق فيها خزان للملح، والملح هو الحاجة الوحيدة اللي الغسالة محتاجاها مع الجل 🤍";
+  }
+
   if (q.includes("سعر") || q.includes("اسعار") || q.includes("أسعار") || q.includes("بكام") || q.includes("كم") || q.includes("شحن")) {
     return "الأسعار وتكلفة الشحن بتتغير وبتتعرض على الصفحة، ومنها يظهر السعر الحالي لحضرتك 🤍";
   }
@@ -165,6 +177,12 @@ export async function POST(req: NextRequest) {
 
     const lastUserMsg = [...messages].reverse().find((m) => m.role === "user");
     lastUserText = typeof lastUserMsg?.content === "string" ? lastUserMsg.content : "";
+
+    // Answer common FAQ questions deterministically without needing Groq tokens
+    const quickFaq = getStaticFallbackReply(lastUserText);
+    if (!quickFaq.includes("01515142920")) {
+      return NextResponse.json({ reply: quickFaq });
+    }
 
     const apiKey = process.env.GROQ_API_KEY;
     if (!apiKey) {

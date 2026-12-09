@@ -135,20 +135,20 @@ export const INITIAL_PRODUCTS: Product[] = [
       en: "100% refined pure sodium chloride, free of impurities and anti-caking additives, granulated for balanced dissolution.",
     },
     usage: {
-      ar: "يوضع الملح في خزان الملح المخصص له بداخل غسالة الأطباق حتى يتم ملء الخزان، ويجب التأكد أن الخزان به ماء، حيث أن سنسور وجود الملح يقرأ محلول الملح وليس الملح نفسه. تكرر العملية عند إضاءة لمبة الملح.",
+      ar: "يوضع الملح في خزان الملح المخصص له بداخل غسالة الأطباق حتى يتم ملء الخزان، ويجب التأكد أن الخزان به ماء، حتى يذوب الملح بشكل سليم. تكرر العملية عند إضاءة لمبة الملح.",
       en: "Fill the dedicated salt reservoir inside your dishwasher. Ensure water is present in the tank, as the dishwasher sensor detects the brine solution rather than dry salt. Refill whenever the salt indicator light turns on.",
     },
     highlights: {
       ar: [
         "يمنع التجيير وبقع المياه على الأكواب",
         "يحمي الأجزاء الداخلية والسخان من الكلس",
-        "متوافق مع سنسور جميع الغسالات",
+        "متوافق مع جميع الغسالات",
         "يعيش أطول فترة ممكنة",
       ],
       en: [
         "Prevents cloudiness & water spots",
         "Protects internal heater & pipes from scale",
-        "Sensor-friendly brine dissolution",
+        "Balanced brine dissolution",
         "Long-lasting 1.5 KG pack",
       ],
     },
@@ -188,7 +188,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       en: "High-purity refined sodium chloride infused with dishwasher-safe natural lemon fragrance.",
     },
     usage: {
-      ar: "يوضع الملح في خزان الملح المخصص له بداخل غسالة الأطباق حتى يتم ملء الخزان، مع التأكد من وجود ماء داخل الخزان لأن السنسور يقرأ محلول الملح. تكرر العملية عند إضاءة لمبة الملح.",
+      ar: "يوضع الملح في خزان الملح المخصص له بداخل غسالة الأطباق حتى يتم ملء الخزان، مع التأكد من وجود ماء داخل الخزان حتى يذوب الملح بشكل سليم. تكرر العملية عند إضاءة لمبة الملح.",
       en: "Pour into your dishwasher's salt compartment until full, making sure water is present so the brine sensor reads accurately. Refill when the salt indicator lights up.",
     },
     highlights: {

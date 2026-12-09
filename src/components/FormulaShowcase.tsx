@@ -49,7 +49,6 @@ export default function FormulaShowcase() {
             ]
           : [
               "Prevents cloudy glassware & white spots",
-              "Engineered for accurate brine-sensor reading",
               "Extends internal heater & pipe lifespan",
             ],
     },

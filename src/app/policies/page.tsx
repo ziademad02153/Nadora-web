@@ -43,8 +43,8 @@ export default function PoliciesPage() {
         </h2>
         <p className="text-sm leading-relaxed text-[#55637A]">
           {lang === "ar"
-            ? "الأسعار المعروضة بالجنيه المصري وتُضاف إليها تكلفة شحن بوسطة الثابتة عند إتمام الطلب. يحتفظ المتجر بحق مراجعة وتأكيد الطلبات قبل الشحن."
-            : "All prices are listed in EGP with a flat Bosta shipping fee added at checkout. NadoRa reserves the right to verify order details prior to dispatch."}
+            ? "الأسعار المعروضة بالجنيه المصري وتُضاف إليها تكلفة الشحن عند إتمام الطلب. يحتفظ المتجر بحق مراجعة وتأكيد الطلبات قبل الشحن."
+            : "All prices are listed in EGP with a shipping fee added at checkout. NadoRa reserves the right to verify order details prior to dispatch."}
         </p>
       </section>
     </div>

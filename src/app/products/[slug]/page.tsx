@@ -159,8 +159,8 @@ export default function ProductDetailPage() {
             <Truck className="h-4 w-4 text-[#1FA44B] shrink-0" />
             <span>
               {lang === "ar"
-                ? "شحن سريع عبر بوسطة (1–3 أيام عمل) • الدفع عند الاستلام فقط"
-                : "Fast Bosta shipping (1–3 business days) • Cash on delivery only"}
+                ? "شحن سريع (1–3 أيام عمل) • الدفع عند الاستلام فقط"
+                : "Fast shipping (1–3 business days) • Cash on delivery only"}
             </span>
           </div>
 
