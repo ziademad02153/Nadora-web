@@ -14,20 +14,32 @@ export default function HeroSection() {
 
   return (
     <section className="relative w-full overflow-hidden bg-[#021233] text-white">
-      {/* MOBILE (< md): Crisp HD bundle image on deep blue stage */}
-      <div className="md:hidden relative pt-6 pb-6 px-4 bg-[radial-gradient(ellipse_at_top,_#0A3B7A_0%,_#021233_70%)]">
-        <div className="relative mx-auto w-full max-w-[300px] aspect-[3/4] rounded-3xl overflow-hidden bg-white/5 shadow-2xl">
+      {/* MOBILE (< md): Original water-splash background + crisp transparent HD bundle */}
+      <div className="md:hidden relative pt-3 bg-[#021233]">
+        <div className="relative w-full aspect-[9/16]">
           <Image
-            src="/images/hero-bundle-hd.png"
-            alt="NadoRa — نظافة الجيل القادم، اليوم"
+            src="/images/hero-banner.png"
+            alt="NadoRa — نظافة الجيل القادم اليوم"
             fill
             priority
-            quality={100}
-            className="object-contain p-2"
+            className="object-cover object-top"
           />
+          <div className="pointer-events-none absolute inset-x-0 top-[14%] bottom-[22%] flex items-center justify-center">
+            <div className="relative h-full w-[72%]">
+              <Image
+                src="/images/hero-bundle-hd.png"
+                alt="NadoRa Lemon Bundle"
+                fill
+                priority
+                quality={100}
+                className="object-contain drop-shadow-[0_18px_35px_rgba(0,0,0,0.45)]"
+              />
+            </div>
+          </div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#021233] via-[#021233]/80 to-transparent" />
         </div>
 
-        <div className="relative z-10 mt-5 flex flex-col gap-2">
+        <div className="relative z-10 -mt-12 pb-6 px-4 flex flex-col gap-2">
           <a
             href="#products"
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#F5C438] py-3 text-xs font-extrabold text-[#050E26] shadow-lg shadow-[#F5C438]/20"
@@ -53,28 +65,37 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* DESKTOP / LAPTOP (>= md): Crisp HD bundle on left + text on right */}
-      <div className="hidden md:block relative w-full min-h-[460px] lg:min-h-[520px] bg-[radial-gradient(ellipse_at_25%_50%,_#0C4A94_0%,_#021233_65%)] overflow-hidden">
+      {/* DESKTOP / LAPTOP (>= md): Original 21:9 water-splash background + transparent HD bundle */}
+      <div className="hidden md:block relative w-full aspect-[1788/768] min-h-[420px] max-h-[1000px] bg-[#021233]">
+        <Image
+          src="/images/hero-banner-wide.jpg"
+          alt="NadoRa Background"
+          fill
+          priority
+          quality={100}
+          className="object-cover object-left-top contrast-[1.04] saturate-[1.06]"
+        />
+
         <div
           dir="ltr"
-          className="mx-auto grid h-full max-w-7xl grid-cols-12 items-center gap-8 px-8 lg:px-14 py-10"
+          className="relative z-10 mx-auto grid h-full max-w-7xl grid-cols-12 items-center gap-8 px-8 lg:px-14"
         >
-          <div className="col-span-5 flex items-center justify-center">
-            <div className="relative w-full max-w-[360px] aspect-[3/4] rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.45)] ring-1 ring-white/15 bg-white">
+          <div className="col-span-5 flex h-full items-center justify-center py-6">
+            <div className="relative h-[86%] w-full max-w-[340px]">
               <Image
                 src="/images/hero-bundle-hd.png"
                 alt="NadoRa Lemon Bundle"
                 fill
                 priority
                 quality={100}
-                className="object-contain p-2"
+                className="object-contain drop-shadow-[0_20px_45px_rgba(0,0,0,0.5)]"
               />
             </div>
           </div>
 
           <div
             dir={isRtl ? "rtl" : "ltr"}
-            className="col-span-7 w-full max-w-xl space-y-5 text-start justify-self-end"
+            className="col-span-7 w-full max-w-lg space-y-5 text-start justify-self-end"
           >
             {/* #1 BRAND* + المصري رقم ١ */}
             <div className="inline-flex items-center gap-3.5">
