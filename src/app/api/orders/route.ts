@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { sendOrderEmails } from "@/lib/email";
 import { supabase, isSupabaseConfigured, Order } from "@/lib/supabase";
 import { createBostaDelivery, isBostaConfigured } from "@/lib/bosta";
 
@@ -114,6 +115,38 @@ export async function POST(req: NextRequest) {
       bostaTrackingNumber: bostaResult.trackingNumber,
       bostaTrackingUrl: bostaResult.trackingUrl,
     };
+
+    if (!body.dryRun) {
+      try {
+        await sendOrderEmails({
+          orderNumber: finalOrder.orderNumber,
+          trackingNumber: finalOrder.bostaTrackingNumber,
+          customerName: `${finalOrder.firstName} ${finalOrder.lastName}`.trim(),
+          phone: finalOrder.phone,
+          email: finalOrder.email,
+          city: finalOrder.cityNameAr,
+          zone: finalOrder.zone,
+          address: [
+            finalOrder.streetAddress,
+            finalOrder.buildingNumber ? `عمارة ${finalOrder.buildingNumber}` : "",
+            finalOrder.floor ? `دور ${finalOrder.floor}` : "",
+            finalOrder.apartment ? `شقة ${finalOrder.apartment}` : "",
+          ]
+            .filter(Boolean)
+            .join("، "),
+          items: finalOrder.items.map((it) => ({
+            name: it.nameAr,
+            quantity: it.quantity,
+            price: it.price,
+          })),
+          subtotal: finalOrder.subtotal,
+          shippingCost: finalOrder.shippingFee,
+          total: finalOrder.total,
+        });
+      } catch (emailErr) {
+        console.error("Order email notification failed:", emailErr);
+      }
+    }
 
     if (!body.dryRun && isSupabaseConfigured && supabase) {
       const { error } = await supabase.from("orders").insert({
