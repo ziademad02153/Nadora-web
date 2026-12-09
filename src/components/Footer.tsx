@@ -109,14 +109,6 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/policies#returns"
-                  className="hover:text-white transition"
-                >
-                  {t.footer.returns}
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/policies#terms"
                   className="hover:text-white transition"
                 >
@@ -130,9 +122,16 @@ export default function Footer() {
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/55">
           <p>{t.footer.rights}</p>
           <p className="font-latin text-center">
-            {lang === "ar"
-              ? `سجل تجاري: ${SITE_DEFAULTS.commercialReg} • تسجيل ضريبي: ${SITE_DEFAULTS.taxId}`
-              : `CR: ${SITE_DEFAULTS.commercialReg} • Tax ID: ${SITE_DEFAULTS.taxId}`}
+            {lang === "ar" ? (
+              <>
+                سجل تجاري: {SITE_DEFAULTS.commercialReg} • تسجيل ضريبي:{" "}
+                <span dir="ltr" className="inline-block">
+                  {SITE_DEFAULTS.taxId}
+                </span>
+              </>
+            ) : (
+              `CR: ${SITE_DEFAULTS.commercialReg} • Tax ID: ${SITE_DEFAULTS.taxId}`
+            )}
           </p>
         </div>
       </div>

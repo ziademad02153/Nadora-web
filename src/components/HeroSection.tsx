@@ -80,8 +80,8 @@ export default function HeroSection() {
           dir="ltr"
           className="relative z-10 mx-auto grid h-full max-w-7xl grid-cols-12 items-center gap-8 px-8 lg:px-14"
         >
-          <div className="col-span-5 flex h-full items-center justify-center py-6">
-            <div className="relative h-[86%] w-full max-w-[340px]">
+          <div className="col-span-5 flex h-full items-center justify-center py-4">
+            <div className="relative h-[92%] w-full max-w-[390px] -translate-x-6">
               <Image
                 src="/images/hero-bundle-hd.png"
                 alt="NadoRa Lemon Bundle"
@@ -115,7 +115,7 @@ export default function HeroSection() {
 
             {/* Main Headline */}
             <h1 className="text-3xl lg:text-[3rem] font-black tracking-tight text-white leading-[1.2] drop-shadow-[0_2px_16px_rgba(0,0,0,0.35)]">
-              {lang === "ar" ? "نظافة الجيل القادم اليوم" : "Next-Gen Clean Today"}
+              {lang === "ar" ? "نظافة الجيل القادم" : "Next-Gen Clean"}
               <br />
               <span className="text-white font-bold text-2xl lg:text-[2.2rem]">
                 {lang === "ar"
