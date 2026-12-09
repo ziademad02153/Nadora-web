@@ -14,8 +14,8 @@ export default function HeroSection() {
 
   return (
     <section className="relative w-full overflow-hidden bg-[#021233] text-white">
-      {/* MOBILE (< md): Full 9:16 edge-to-edge hero so bottle is never cropped */}
-      <div className="md:hidden relative bg-[#021233]">
+      {/* MOBILE (< md): Full 9:16 edge-to-edge hero with seamless top blend */}
+      <div className="md:hidden relative pt-3 bg-[#050E26]">
         <div className="relative w-full aspect-[9/16]">
           <Image
             src="/images/hero-banner.jpg"
@@ -24,6 +24,7 @@ export default function HeroSection() {
             priority
             className="object-cover object-top"
           />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#050E26] to-transparent" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#021233] via-[#021233]/80 to-transparent" />
         </div>
 
