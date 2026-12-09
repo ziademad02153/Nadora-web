@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Plus, Eye } from "lucide-react";
+import { Plus, Eye, Sparkles, Gift } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { ProductCategory } from "@/lib/products";
 import Product3DStage from "./Product3DStage";
@@ -11,6 +11,23 @@ import Product3DStage from "./Product3DStage";
 export default function ProductsShowcase() {
   const { lang, t, products, addToCart } = useStore();
   const [filter, setFilter] = useState<"all" | ProductCategory>("all");
+
+  useEffect(() => {
+    const saved = sessionStorage.getItem("nadora_filter") as
+      | "all"
+      | ProductCategory
+      | null;
+    if (saved) {
+      setFilter(saved);
+      sessionStorage.removeItem("nadora_filter");
+    }
+    const handler = (e: Event) => {
+      const cat = (e as CustomEvent<"all" | ProductCategory>).detail;
+      if (cat) setFilter(cat);
+    };
+    window.addEventListener("nadora:filter", handler);
+    return () => window.removeEventListener("nadora:filter", handler);
+  }, []);
 
   const filtered =
     filter === "all"
@@ -52,25 +69,87 @@ export default function ProductsShowcase() {
             </h2>
           </div>
 
-          <div className="flex w-full md:w-auto overflow-x-auto gap-1.5 rounded-2xl border border-[#E5EAF2] bg-white p-1.5 shadow-xs scrollbar-none">
+          <div className="flex w-full md:w-auto overflow-x-auto gap-2 rounded-2xl border border-[#E5EAF2] bg-white p-1.5 shadow-xs scrollbar-none">
             {filters.map((f) => {
               const active = filter === f.id;
+              const isBundle = f.id === "bundle";
               return (
                 <button
                   key={f.id}
                   onClick={() => setFilter(f.id)}
-                  className={`whitespace-nowrap rounded-xl px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold transition cursor-pointer border ${
                     active
-                      ? "bg-[#050E26] text-[#F5C438] shadow-sm"
-                      : "text-[#55637A] hover:text-[#050E26]"
+                      ? "bg-[#050E26] text-[#F5C438] border-[#050E26] shadow-sm"
+                      : isBundle
+                      ? "bg-[#FFFBEB] text-[#050E26] border-[#F5C438]/70 hover:border-[#F5C438] hover:bg-[#FEF3C7]"
+                      : "bg-[#F8FAFD] text-[#050E26] border-[#E5EAF2] hover:border-[#050E26]/30 hover:bg-white"
                   }`}
                 >
-                  {f.label}
+                  {isBundle && (
+                    <Sparkles
+                      className={`h-3.5 w-3.5 shrink-0 animate-pulse ${
+                        active ? "text-[#F5C438]" : "text-[#D97706]"
+                      }`}
+                    />
+                  )}
+                  <span>{f.label}</span>
                 </button>
               );
             })}
           </div>
         </div>
+
+        {/* December Gift Offers Banner (shown in Offers & Bundles) */}
+        {filter === "bundle" && (
+          <div className="mb-8 rounded-3xl border border-[#1FA44B]/25 bg-gradient-to-br from-[#F0FDF4] via-white to-[#FFFBEB] p-5 sm:p-6 shadow-xs">
+            <div className="flex items-center gap-2.5 mb-4">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1FA44B] text-white shadow-xs">
+                <Gift className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-base sm:text-lg font-black text-[#050E26]">
+                  {lang === "ar" ? "عروض هدايا ديسمبر المجانية" : "December Free Gift Offers"}
+                </h3>
+                <p className="text-xs font-medium text-[#55637A]">
+                  {lang === "ar"
+                    ? "تُضاف الهدايا تلقائياً إلى سلة المشتريات عند تحقيق أي من الشروط التالية:"
+                    : "Gifts are automatically added to your cart when you meet any of these tiers:"}
+                </p>
+              </div>
+            </div>
+            <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+              {(lang === "ar"
+                ? [
+                    { buy: "4 عبوات جل", gift: "عبوة جل هدية" },
+                    { buy: "3 عبوات ملح سادة", gift: "عبوة ملح سادة هدية" },
+                    { buy: "3 عبوات ملح ليمون", gift: "عبوة ملح سادة هدية" },
+                    { buy: "مجموعة + أي منتج آخر", gift: "عبوة ملح سادة هدية" },
+                    { buy: "مجموعتان (سادة أو ليمون)", gift: "عبوة ملح سادة هدية" },
+                  ]
+                : [
+                    { buy: "4 Gel Bottles", gift: "Free Gel Bottle" },
+                    { buy: "3 Classic Salt", gift: "Free Classic Salt" },
+                    { buy: "3 Lemon Salt", gift: "Free Classic Salt" },
+                    { buy: "Bundle + Any Product", gift: "Free Classic Salt" },
+                    { buy: "2 Bundles (Any)", gift: "Free Classic Salt" },
+                  ]
+              ).map((offer, idx) => (
+                <div
+                  key={idx}
+                  className="flex flex-col justify-between rounded-2xl border border-[#1FA44B]/20 bg-white p-3.5 shadow-2xs"
+                >
+                  <span className="text-xs font-extrabold text-[#050E26]">
+                    {offer.buy}
+                  </span>
+                  <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-black text-[#1FA44B]">
+                    <Gift className="h-3.5 w-3.5 shrink-0" />
+                    {offer.gift}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Product Grid */}
         <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">

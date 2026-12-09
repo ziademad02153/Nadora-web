@@ -131,7 +131,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       en: "NadoRa Dishwasher Salt prevents water spots, limescale buildup, and mineral deposits on your dishwasher's internal components. Ultra-pure, standard-compliant crystals engineered to last longer in the salt tank.",
     },
     ingredients: {
-      ar: "كلوريد صوديوم نقي مكرر 100% خالي من الشوائب والمواد المضادة للتكتل، بحجم حبيبات مثالي لإذابة متوازنة.",
+      ar: "كلوريد صوديوم نقي مكرر خالي من الشوائب والمواد المضادة للتكتل، بحجم حبيبات مثالي لإذابة متوازنة.",
       en: "100% refined pure sodium chloride, free of impurities and anti-caking additives, granulated for balanced dissolution.",
     },
     usage: {

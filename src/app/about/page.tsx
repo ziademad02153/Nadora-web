@@ -59,7 +59,7 @@ export default function AboutPage() {
           </h1>
           <p className="text-base leading-relaxed text-[#55637A]">
             {lang === "ar"
-              ? "ولدت علامة نادورا من رؤية شركة نادوفا للتجارة والصناعة لتقديم منتجات عناية بغسالات الأطباق مصممة خصيصاً لطبيعة المياه في مصر، بجودة تنافس العلامات العالمية وبسعر اقتصادي."
+              ? "نادوفا للتجارة والصناعة شركة مصرية طموحة تأسست 2025 ، نقدم منتجات مبتكرة في مجال المنظفات وخاصة غسالة الأطباق، نلتزم بتقديم منتجات عالية الجودة تجمع بين الأداء الفعال والأمان للأسرة، لنمنح عملاءنا تجربة سعيدة وحياة أسهل كل يوم"
               : "NadoRa was created by NADOVA Trading & Industry to deliver dishwasher care engineered specifically for Egyptian water conditions—combining international cleaning performance with everyday value."}
           </p>
           <Link

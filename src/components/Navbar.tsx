@@ -38,6 +38,47 @@ export default function Navbar() {
           <nav className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
               const active = pathname === link.href;
+              if (link.href === "/#products") {
+                const subLinks = [
+                  { id: "all", label: t.shop.filterAll },
+                  { id: "bundle", label: t.shop.filterBundle },
+                  { id: "gel", label: t.shop.filterGel },
+                  { id: "salt", label: t.shop.filterSalt },
+                ];
+                return (
+                  <div key={link.href} className="relative group">
+                    <Link
+                      href={link.href}
+                      className={`inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
+                        active
+                          ? "bg-white/12 text-[#F5C438]"
+                          : "text-white/80 hover:bg-white/8 hover:text-white"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                    <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute top-full start-0 pt-2 z-50 min-w-[200px]">
+                      <div className="rounded-xl border border-white/15 bg-[#050E26] p-1.5 shadow-xl">
+                        {subLinks.map((sub) => (
+                          <Link
+                            key={sub.id}
+                            href="/#products"
+                            onClick={() => {
+                              sessionStorage.setItem("nadora_filter", sub.id);
+                              window.dispatchEvent(
+                                new CustomEvent("nadora:filter", { detail: sub.id })
+                              );
+                            }}
+                            className="block rounded-lg px-3 py-2 text-xs font-bold text-white/85 hover:bg-white/10 hover:text-[#F5C438] transition"
+                          >
+                            {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
               return (
                 <Link
                   key={link.href}
@@ -101,14 +142,40 @@ export default function Navbar() {
             >
               <div className="flex flex-col gap-1">
                 {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="rounded-lg px-3 py-2.5 text-sm font-semibold text-white/90 hover:bg-white/10"
-                  >
-                    {link.label}
-                  </Link>
+                  <React.Fragment key={link.href}>
+                    <Link
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="rounded-lg px-3 py-2.5 text-sm font-semibold text-white/90 hover:bg-white/10"
+                    >
+                      {link.label}
+                    </Link>
+                    {link.href === "/#products" && (
+                      <div className="flex flex-col gap-0.5 ps-5 pb-1">
+                        {[
+                          { id: "all", label: t.shop.filterAll },
+                          { id: "bundle", label: t.shop.filterBundle },
+                          { id: "gel", label: t.shop.filterGel },
+                          { id: "salt", label: t.shop.filterSalt },
+                        ].map((sub) => (
+                          <Link
+                            key={sub.id}
+                            href="/#products"
+                            onClick={() => {
+                              sessionStorage.setItem("nadora_filter", sub.id);
+                              window.dispatchEvent(
+                                new CustomEvent("nadora:filter", { detail: sub.id })
+                              );
+                              setMobileOpen(false);
+                            }}
+                            className="rounded-lg px-3 py-1.5 text-xs font-bold text-white/70 hover:bg-white/10 hover:text-[#F5C438]"
+                          >
+                            • {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </React.Fragment>
                 ))}
                 <Link
                   href="/track"

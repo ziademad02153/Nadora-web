@@ -35,20 +35,6 @@ export default function PoliciesPage() {
       </section>
 
       <section
-        id="returns"
-        className="rounded-3xl border border-[#E5EAF2] bg-white p-7 space-y-3"
-      >
-        <h2 className="text-xl font-extrabold text-[#0C235B]">
-          {lang === "ar" ? "سياسة الاسترجاع والاستبدال" : "Returns & Exchanges"}
-        </h2>
-        <p className="text-sm leading-relaxed text-[#55637A]">
-          {lang === "ar"
-            ? "يمكنكم استبدال أو استرجاع المنتج خلال 14 يوماً من تاريخ الاستلام بشرط أن يكون بحالته الأصلية وغير مفتوح أو مستخدم، مع تحمل تكلفة الشحن ما لم يكن هناك عيب تصنيع أو تلف أثناء النقل."
-            : "Products may be returned or exchanged within 14 days of delivery provided they are unopened and in original condition. Shipping fees apply unless the item arrived damaged or defective."}
-        </p>
-      </section>
-
-      <section
         id="terms"
         className="rounded-3xl border border-[#E5EAF2] bg-white p-7 space-y-3"
       >
