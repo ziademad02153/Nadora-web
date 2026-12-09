@@ -15,7 +15,7 @@ export default function HeroSection() {
   return (
     <section className="relative w-full overflow-hidden bg-[#021233] text-white">
       {/* MOBILE (< md): Full 9:16 edge-to-edge hero so bottle is never cropped */}
-      <div className="md:hidden relative pt-3 bg-[#021233]">
+      <div className="md:hidden relative bg-[#021233]">
         <div className="relative w-full aspect-[9/16]">
           <Image
             src="/images/hero-banner.jpg"
