@@ -163,7 +163,10 @@ export default function ProductsShowcase() {
               transition={{ duration: 0.35 }}
               className="group relative overflow-hidden flex flex-col justify-between rounded-[2rem] border border-[#050E26]/8 bg-white p-5 luxury-card-shadow transition-all duration-300 hover:-translate-y-1.5 hover:border-[#050E26]/20"
             >
-              {product.compareAtPrice && product.compareAtPrice > product.price && (
+              {product.compareAtPrice &&
+                product.compareAtPrice > product.price &&
+                !product.badge?.[lang]?.includes("وفر") &&
+                !product.badge?.[lang]?.includes("Save") && (
                 <div className="pointer-events-none absolute top-0 left-0 z-30 h-24 w-24 overflow-hidden">
                   <div className="absolute top-[18px] -left-[30px] w-[132px] -rotate-45 bg-gradient-to-r from-[#D92027] via-[#E63946] to-[#D92027] py-1 text-center text-[11px] font-black tracking-tight text-white shadow-md ring-1 ring-white/30">
                     {lang === "ar"

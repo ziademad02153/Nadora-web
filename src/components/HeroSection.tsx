@@ -14,20 +14,20 @@ export default function HeroSection() {
 
   return (
     <section className="relative w-full overflow-hidden bg-[#021233] text-white">
-      {/* MOBILE (< md): Full 9:16 edge-to-edge hero so bottle is never cropped */}
-      <div className="md:hidden relative pt-3 bg-[#021233]">
-        <div className="relative w-full aspect-[9/16]">
+      {/* MOBILE (< md): Crisp HD bundle image on deep blue stage */}
+      <div className="md:hidden relative pt-6 pb-6 px-4 bg-[radial-gradient(ellipse_at_top,_#0A3B7A_0%,_#021233_70%)]">
+        <div className="relative mx-auto w-full max-w-[300px] aspect-[3/4] rounded-3xl overflow-hidden bg-white/5 shadow-2xl">
           <Image
-            src="/images/hero-banner.png"
-            alt="NadoRa — نظافة الجيل القادم"
+            src="/images/hero-bundle-hd.png"
+            alt="NadoRa — نظافة الجيل القادم، اليوم"
             fill
             priority
-            className="object-cover object-top"
+            quality={100}
+            className="object-contain p-2"
           />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#021233] via-[#021233]/80 to-transparent" />
         </div>
 
-        <div className="relative z-10 -mt-12 pb-6 px-4 flex flex-col gap-2">
+        <div className="relative z-10 mt-5 flex flex-col gap-2">
           <a
             href="#products"
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#F5C438] py-3 text-xs font-extrabold text-[#050E26] shadow-lg shadow-[#F5C438]/20"
@@ -53,26 +53,28 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* DESKTOP / LAPTOP (>= md): Full-bleed 21:9 seamless water horizon + uncropped bottle */}
-      {/* Height follows the image ratio (1788x768) so nothing is cropped top/bottom on any width. */}
-      <div className="hidden md:block relative w-full aspect-[1788/768] min-h-[420px] max-h-[1000px] bg-[#021233]">
-        <Image
-          src="/images/hero-banner-wide.jpg"
-          alt="NadoRa Lemon Bundle"
-          fill
-          priority
-          quality={100}
-          className="object-cover object-left-top contrast-[1.04] saturate-[1.06]"
-        />
-
-        <div className="absolute inset-0 z-10">
+      {/* DESKTOP / LAPTOP (>= md): Crisp HD bundle on left + text on right */}
+      <div className="hidden md:block relative w-full min-h-[460px] lg:min-h-[520px] bg-[radial-gradient(ellipse_at_25%_50%,_#0C4A94_0%,_#021233_65%)] overflow-hidden">
         <div
           dir="ltr"
-          className="mx-auto flex h-full max-w-7xl items-center justify-end px-8 lg:px-14"
+          className="mx-auto grid h-full max-w-7xl grid-cols-12 items-center gap-8 px-8 lg:px-14 py-10"
         >
+          <div className="col-span-5 flex items-center justify-center">
+            <div className="relative w-full max-w-[360px] aspect-[3/4] rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.45)] ring-1 ring-white/15 bg-white">
+              <Image
+                src="/images/hero-bundle-hd.png"
+                alt="NadoRa Lemon Bundle"
+                fill
+                priority
+                quality={100}
+                className="object-contain p-2"
+              />
+            </div>
+          </div>
+
           <div
             dir={isRtl ? "rtl" : "ltr"}
-            className="w-full max-w-lg space-y-5 text-start"
+            className="col-span-7 w-full max-w-xl space-y-5 text-start justify-self-end"
           >
             {/* #1 BRAND* + المصري رقم ١ */}
             <div className="inline-flex items-center gap-3.5">
@@ -92,12 +94,12 @@ export default function HeroSection() {
 
             {/* Main Headline */}
             <h1 className="text-3xl lg:text-[3rem] font-black tracking-tight text-white leading-[1.2] drop-shadow-[0_2px_16px_rgba(0,0,0,0.35)]">
-              {lang === "ar" ? "نظافة الجيل القادم" : "Next-Gen Clean"}
+              {lang === "ar" ? "نظافة الجيل القادم اليوم" : "Next-Gen Clean Today"}
               <br />
               <span className="text-white font-bold text-2xl lg:text-[2.2rem]">
                 {lang === "ar"
-                  ? "مع مجموعة نادورا.."
-                  : "With NadoRa Bundle.."}
+                  ? "مع مجموعة نادورا"
+                  : "With NadoRa Bundle"}
               </span>
             </h1>
 
@@ -130,7 +132,6 @@ export default function HeroSection() {
               </button>
             </div>
           </div>
-        </div>
         </div>
       </div>
     </section>
