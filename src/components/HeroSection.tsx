@@ -14,28 +14,16 @@ export default function HeroSection() {
 
   return (
     <section className="relative w-full overflow-hidden bg-[#021233] text-white">
-      {/* MOBILE (< md): Original water-splash background + crisp transparent HD bundle */}
+      {/* MOBILE (< md): Full 9:16 edge-to-edge hero so bottle is never cropped */}
       <div className="md:hidden relative pt-3 bg-[#021233]">
         <div className="relative w-full aspect-[9/16]">
           <Image
-            src="/images/hero-banner.png"
-            alt="NadoRa — نظافة الجيل القادم اليوم"
+            src="/images/hero-banner.jpg"
+            alt="NadoRa — نظافة الجيل القادم"
             fill
             priority
             className="object-cover object-top"
           />
-          <div className="pointer-events-none absolute inset-x-0 top-[14%] bottom-[22%] flex items-center justify-center">
-            <div className="relative h-full w-[72%]">
-              <Image
-                src="/images/hero-bundle-hd.png"
-                alt="NadoRa Lemon Bundle"
-                fill
-                priority
-                quality={100}
-                className="object-contain drop-shadow-[0_18px_35px_rgba(0,0,0,0.45)]"
-              />
-            </div>
-          </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#021233] via-[#021233]/80 to-transparent" />
         </div>
 
@@ -65,11 +53,11 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* DESKTOP / LAPTOP (>= md): Original 21:9 water-splash background + transparent HD bundle */}
+      {/* DESKTOP / LAPTOP (>= md): Full-bleed 21:9 seamless water horizon + uncropped bottle */}
       <div className="hidden md:block relative w-full aspect-[1788/768] min-h-[420px] max-h-[1000px] bg-[#021233]">
         <Image
           src="/images/hero-banner-wide.jpg"
-          alt="NadoRa Background"
+          alt="NadoRa Lemon Bundle"
           fill
           priority
           quality={100}
@@ -78,24 +66,11 @@ export default function HeroSection() {
 
         <div
           dir="ltr"
-          className="relative z-10 mx-auto grid h-full max-w-7xl grid-cols-12 items-center gap-8 px-8 lg:px-14"
+          className="relative z-10 mx-auto flex h-full max-w-7xl items-center justify-end px-8 lg:px-14"
         >
-          <div className="col-span-5 flex h-full items-center justify-center py-4">
-            <div className="relative h-[92%] w-full max-w-[390px] -translate-x-6">
-              <Image
-                src="/images/hero-bundle-hd.png"
-                alt="NadoRa Lemon Bundle"
-                fill
-                priority
-                quality={100}
-                className="object-contain drop-shadow-[0_20px_45px_rgba(0,0,0,0.5)]"
-              />
-            </div>
-          </div>
-
           <div
             dir={isRtl ? "rtl" : "ltr"}
-            className="col-span-7 w-full max-w-lg space-y-5 text-start justify-self-end"
+            className="w-full max-w-lg space-y-5 text-start"
           >
             {/* #1 BRAND* + المصري رقم ١ */}
             <div className="inline-flex items-center gap-3.5">
