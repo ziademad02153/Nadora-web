@@ -56,7 +56,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       en: "NadoRa Dishwasher Gel (2-in-1)",
     },
     subtitle: {
-      ar: "منظف + ملمع • بديل للكبسولات والبودر • يكفي +40 غسلة",
+      ar: "منظف + ملمع • بديل للكبسولات والبودر • يكفي +40 غسلة • يحتاج إلى وجود ملح",
       en: "Detergent + Rinse Aid • Replaces Capsules & Powder • 40+ Washes",
     },
     price: 170,
