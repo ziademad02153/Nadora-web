@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, Bot, Loader2 } from "lucide-react";
+import { useStore } from "@/context/StoreContext";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -19,6 +20,7 @@ const QUICK_QUESTIONS = [
 ];
 
 export default function NadoraChatWidget() {
+  const { isCartOpen } = useStore();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -80,6 +82,8 @@ export default function NadoraChatWidget() {
       setLoading(false);
     }
   };
+
+  if (isCartOpen) return null;
 
   return (
     <>
