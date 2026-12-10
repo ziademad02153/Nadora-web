@@ -136,7 +136,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     },
     usage: {
       ar: "يوضع الملح في خزان الملح المخصص له بداخل غسالة الأطباق حتى يتم ملء الخزان، ويجب التأكد أن الخزان به ماء، حتى يذوب الملح بشكل سليم. تكرر العملية عند إضاءة لمبة الملح.",
-      en: "Fill the dedicated salt reservoir inside your dishwasher. Ensure water is present in the tank, as the dishwasher sensor detects the brine solution rather than dry salt. Refill whenever the salt indicator light turns on.",
+      en: "Fill the dedicated salt reservoir inside your dishwasher. Ensure water is present in the tank so the salt dissolves properly. Refill whenever the salt indicator light turns on.",
     },
     highlights: {
       ar: [
@@ -189,7 +189,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     },
     usage: {
       ar: "يوضع الملح في خزان الملح المخصص له بداخل غسالة الأطباق حتى يتم ملء الخزان، مع التأكد من وجود ماء داخل الخزان حتى يذوب الملح بشكل سليم. تكرر العملية عند إضاءة لمبة الملح.",
-      en: "Pour into your dishwasher's salt compartment until full, making sure water is present so the brine sensor reads accurately. Refill when the salt indicator lights up.",
+      en: "Pour into your dishwasher's salt compartment until full, making sure water is present so the salt dissolves properly. Refill when the salt indicator lights up.",
     },
     highlights: {
       ar: [
