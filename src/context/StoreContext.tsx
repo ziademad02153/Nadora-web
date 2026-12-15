@@ -135,7 +135,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [shippingFee, setShippingFee] = useState<number>(SITE_DEFAULTS.shippingFee);
+  const [, setShippingFee] = useState<number>(SITE_DEFAULTS.shippingFee);
   const [orders, setOrders] = useState<Order[]>(DEMO_ORDERS);
   const [hydrated, setHydrated] = useState(false);
 
@@ -146,17 +146,40 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       if (savedLang === "ar" || savedLang === "en") {
         setLangState(savedLang);
       }
-      const savedCart = localStorage.getItem("nadora_cart");
-      if (savedCart) setCart(JSON.parse(savedCart));
+      // Product data (prices, names, images) always comes from the current
+      // deployment. Older versions saved the whole catalogue in localStorage,
+      // which kept returning visitors on old prices; remove those copies.
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith("nadora_products")) localStorage.removeItem(key);
+      }
+      localStorage.removeItem("nadora_shipping");
 
-      const savedProducts = localStorage.getItem("nadora_products_v5");
-      if (savedProducts) setProducts(JSON.parse(savedProducts));
+      // The cart keeps only product ids and quantities from storage; product
+      // details are re-attached from the current catalogue.
+      const savedCart = localStorage.getItem("nadora_cart");
+      if (savedCart) {
+        const parsed = JSON.parse(savedCart) as {
+          product?: { id?: string };
+          productId?: string;
+          quantity?: number;
+        }[];
+        if (Array.isArray(parsed)) {
+          const restored: CartItem[] = [];
+          for (const entry of parsed) {
+            const id = entry?.productId ?? entry?.product?.id;
+            const product = INITIAL_PRODUCTS.find((p) => p.id === id);
+            const quantity = Number(entry?.quantity);
+            if (product && Number.isFinite(quantity) && quantity > 0) {
+              restored.push({ product, quantity: Math.floor(quantity) });
+            }
+          }
+          setCart(restored);
+        }
+      }
 
       const savedOrders = localStorage.getItem("nadora_orders");
       if (savedOrders) setOrders(JSON.parse(savedOrders));
-
-      const savedShip = localStorage.getItem("nadora_shipping");
-      if (savedShip) setShippingFee(Number(savedShip));
     } catch {
       // Ignore storage errors
     }
@@ -201,20 +224,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, [lang, hydrated]);
 
   useEffect(() => {
-    if (hydrated) localStorage.setItem("nadora_cart", JSON.stringify(cart));
+    if (!hydrated) return;
+    localStorage.setItem(
+      "nadora_cart",
+      JSON.stringify(
+        cart.map((i) => ({ productId: i.product.id, quantity: i.quantity }))
+      )
+    );
   }, [cart, hydrated]);
-
-  useEffect(() => {
-    if (hydrated) localStorage.setItem("nadora_products_v5", JSON.stringify(products));
-  }, [products, hydrated]);
 
   useEffect(() => {
     if (hydrated) localStorage.setItem("nadora_orders", JSON.stringify(orders));
   }, [orders, hydrated]);
-
-  useEffect(() => {
-    if (hydrated) localStorage.setItem("nadora_shipping", String(shippingFee));
-  }, [shippingFee, hydrated]);
 
   const setLang = useCallback((l: Lang) => setLangState(l), []);
   const toggleLang = useCallback(

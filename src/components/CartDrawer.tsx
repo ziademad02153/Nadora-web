@@ -15,6 +15,7 @@ import {
   Truck,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { calculateCartItemTotal } from "@/lib/products";
 
 export default function CartDrawer() {
   const {
@@ -162,7 +163,7 @@ export default function CartDrawer() {
                           </div>
 
                           <span className="text-sm font-extrabold text-[#0C235B]">
-                            {product.price * quantity} {t.shop.egp}
+                            {calculateCartItemTotal(product.id, quantity, product.price)} {t.shop.egp}
                           </span>
                         </div>
                       </div>

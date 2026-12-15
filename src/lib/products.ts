@@ -355,35 +355,35 @@ export function calculateCartItemTotal(
   if (quantity <= 0) return 0;
 
   // Classic Bundle: 1 = 380, 2 = 630
-  if (productId === "nadora-classic-bundle") {
+  if (productId === "nadora-bundle-classic") {
     const pairs = Math.floor(quantity / 2);
     const rem = quantity % 2;
     return pairs * 630 + rem * 380;
   }
 
   // Lemon Bundle: 1 = 395, 2 = 660
-  if (productId === "nadora-lemon-bundle") {
+  if (productId === "nadora-bundle-lemon") {
     const pairs = Math.floor(quantity / 2);
     const rem = quantity % 2;
     return pairs * 660 + rem * 395;
   }
 
   // Gel: 1 = 240, 2 = 420, 3 = 510
-  if (productId === "nadora-dishwasher-gel") {
+  if (productId === "nadora-gel-750") {
     const threes = Math.floor(quantity / 3);
     const rem = quantity % 3;
     return threes * 510 + (rem === 2 ? 420 : rem === 1 ? 240 : 0);
   }
 
   // Classic Salt: 1 = 200, 2 = 350, 3 = 450
-  if (productId === "nadora-dishwasher-salt") {
+  if (productId === "nadora-salt-1500") {
     const threes = Math.floor(quantity / 3);
     const rem = quantity % 3;
     return threes * 450 + (rem === 2 ? 350 : rem === 1 ? 200 : 0);
   }
 
   // Lemon Salt: 1 = 220, 2 = 370, 3 = 460
-  if (productId === "nadora-lemon-dishwasher-salt") {
+  if (productId === "nadora-salt-lemon-1500") {
     const threes = Math.floor(quantity / 3);
     const rem = quantity % 3;
     return threes * 460 + (rem === 2 ? 370 : rem === 1 ? 220 : 0);

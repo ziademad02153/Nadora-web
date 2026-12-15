@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { BOSTA_CITIES } from "@/lib/bosta-locations";
-import { SITE_DEFAULTS } from "@/lib/products";
+import { SITE_DEFAULTS, calculateCartItemTotal } from "@/lib/products";
 import { Order } from "@/lib/supabase";
 import { WhatsAppIcon } from "@/components/SocialIcons";
 import SearchableSelect from "@/components/SearchableSelect";
@@ -872,7 +872,7 @@ export default function CheckoutPage() {
                       </p>
                     </div>
                     <span className="text-sm font-extrabold text-[#050E26]">
-                      {product.price * quantity} {t.shop.egp}
+                      {calculateCartItemTotal(product.id, quantity, product.price)} {t.shop.egp}
                     </span>
                   </div>
                 ))}
