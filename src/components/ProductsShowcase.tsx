@@ -99,44 +99,13 @@ export default function ProductsShowcase() {
           </div>
         </div>
 
-        {/* Festive New Year 2026 Free Shipping Banner */}
-        <div className="relative mb-8 overflow-hidden rounded-3xl border border-[#F5C438]/45 bg-gradient-to-r from-[#050E26] via-[#0F2357] to-[#050E26] p-5 sm:px-7 sm:py-5 text-white shadow-xl">
-          <div className="pointer-events-none absolute -top-12 -end-12 h-36 w-36 rounded-full bg-[#F5C438]/15 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-12 -start-12 h-36 w-36 rounded-full bg-[#D92027]/20 blur-2xl" />
-
-          <div className="relative flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-start">
-              <div className="flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#F5C438] to-[#D99B16] px-4 py-2 font-latin text-xl font-black tracking-tight text-[#050E26] shadow-md">
-                2026
-              </div>
-              <div>
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                  <span className="text-base sm:text-lg font-black text-white">
-                    {lang === "ar"
-                      ? "عروض رأس السنة الجديدة"
-                      : "New Year Season Offers"}
-                  </span>
-                  <span className="rounded-full bg-[#D92027] px-2.5 py-0.5 text-[11px] font-black text-white shadow-xs">
-                    {lang === "ar" ? "خصم 40%" : "40% OFF"}
-                  </span>
-                </div>
-                <p className="mt-0.5 text-xs font-medium text-white/80">
-                  {lang === "ar"
-                    ? "أسعار خاصة على جميع منتجات ومجموعات نادورا لفترة محدودة"
-                    : "Special limited-time prices on all NadoRa products & bundles"}
-                </p>
-              </div>
-            </div>
-
-            <div className="inline-flex items-center gap-2 rounded-2xl border border-[#1FA44B]/40 bg-[#1FA44B] px-5 py-2.5 text-xs sm:text-sm font-black text-white shadow-lg whitespace-nowrap">
-              <Truck className="h-4 w-4" />
-              <span>
-                {lang === "ar"
-                  ? "توصيل مجاني لجميع المحافظات"
-                  : "FREE Shipping Nationwide"}
-              </span>
-            </div>
-          </div>
+        {/* New Year 2026 Banner */}
+        <div className="mb-8 overflow-hidden rounded-3xl border border-[#F5C438]/35 shadow-2xl">
+          <img
+            src="/images/newyear-2026-banner.jpg"
+            alt="عروض رأس السنة - خصم 40% على جميع منتجات نادورا - توصيل مجاني لجميع المحافظات"
+            className="block w-full h-auto object-cover"
+          />
         </div>
 
         {/* December Gift Offers Banner (shown in Offers & Bundles) */}
@@ -264,6 +233,10 @@ export default function ProductsShowcase() {
                       </span>
                     )}
                   </div>
+                  <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#F5C438] via-[#FFE07D] to-[#F5C438] px-2.5 py-0.5 text-[11px] font-black text-[#050E26] shadow-sm ring-1 ring-[#D99B16]/40">
+                    <Truck className="h-3.5 w-3.5" />
+                    <span>{lang === "ar" ? "توصيل مجاني" : "Free Shipping"}</span>
+                  </span>
                 </div>
 
                 <div className="flex items-center gap-2">
