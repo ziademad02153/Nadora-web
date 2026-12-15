@@ -24,9 +24,17 @@ export async function GET(req: NextRequest) {
 
   // track_order is a database function that returns one order only on an
   // exact match, so the orders table itself needs no public read access.
-  const { data, error } = await supabase
-    .rpc("track_order", { p_query: q })
-    .maybeSingle();
+  const rpcClient = supabase as unknown as {
+    rpc: (
+      fn: string,
+      args: Record<string, unknown>
+    ) => PromiseLike<{ data: unknown; error: { message: string } | null }>;
+  };
+  const { data: rows, error } = await rpcClient.rpc("track_order", {
+    p_query: q,
+  });
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const data = (rows as unknown as Record<string, any>[] | null)?.[0];
 
   if (error || !data) {
     return NextResponse.json({ ok: true, order: null });
