@@ -89,9 +89,27 @@ create policy "Public can read products" on public.products for select using (tr
 create policy "Public can read active coupons" on public.coupons for select using (active = true);
 create policy "Public can read settings" on public.site_settings for select using (true);
 
--- Guest checkout: anyone can create an order and track by order_number
+-- Guest checkout: anyone can create an order. There is no public read policy:
+-- tracking goes through track_order(), which returns one order on an exact
+-- order number or phone match only.
 create policy "Guest can insert orders" on public.orders for insert with check (true);
-create policy "Public can read orders by number" on public.orders for select using (true);
+
+create or replace function public.track_order(p_query text)
+returns setof public.orders
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select o.*
+  from public.orders o
+  where length(trim(coalesce(p_query, ''))) >= 6
+    and (upper(o.order_number) = upper(trim(p_query)) or o.phone = trim(p_query))
+  order by o.created_at desc
+  limit 1;
+$$;
+revoke all on function public.track_order(text) from public;
+grant execute on function public.track_order(text) to anon, authenticated;
 
 -- Admin full access (authenticated admin users)
 create policy "Admins manage products" on public.products for all using (auth.role() = 'authenticated');

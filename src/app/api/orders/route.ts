@@ -4,6 +4,7 @@ import { supabase, isSupabaseConfigured, Order } from "@/lib/supabase";
 import { createBostaDelivery, isBostaConfigured } from "@/lib/bosta";
 
 const EGYPT_MOBILE_REGEX = /^01[0125][0-9]{8}$/;
+const ORDER_NUMBER_REGEX = /^NDR-[0-9]{4,8}$/i;
 
 export async function GET(req: NextRequest) {
   const q = req.nextUrl.searchParams.get("query")?.trim();
@@ -11,16 +12,20 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ ok: false, error: "Query is required" }, { status: 400 });
   }
 
+  // Only exact order numbers (NDR-123456) or Egyptian mobiles are looked up,
+  // so wildcards or filter syntax can never match other customers' orders.
+  if (!ORDER_NUMBER_REGEX.test(q) && !EGYPT_MOBILE_REGEX.test(q)) {
+    return NextResponse.json({ ok: true, order: null });
+  }
+
   if (!isSupabaseConfigured || !supabase) {
     return NextResponse.json({ ok: true, order: null });
   }
 
+  // track_order is a database function that returns one order only on an
+  // exact match, so the orders table itself needs no public read access.
   const { data, error } = await supabase
-    .from("orders")
-    .select("*")
-    .or(`order_number.ilike.${q},phone.eq.${q}`)
-    .order("created_at", { ascending: false })
-    .limit(1)
+    .rpc("track_order", { p_query: q })
     .maybeSingle();
 
   if (error || !data) {
@@ -177,6 +182,10 @@ export async function POST(req: NextRequest) {
       });
 
       if (error) {
+        console.error(
+          `Supabase order save failed for ${finalOrder.orderNumber}:`,
+          error.message
+        );
         return NextResponse.json({
           ok: true,
           mode: "bosta-live",
