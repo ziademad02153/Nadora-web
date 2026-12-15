@@ -12,6 +12,7 @@ import {
   Product,
   SITE_DEFAULTS,
   calculateShippingFee,
+  calculateCartItemTotal,
   calculateDecemberGifts,
   EarnedGift,
 } from "@/lib/products";
@@ -328,7 +329,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   );
 
   const subtotal = cart.reduce(
-    (sum, item) => sum + item.product.price * item.quantity,
+    (sum, item) =>
+      sum + calculateCartItemTotal(item.product.id, item.quantity, item.product.price),
     0
   );
   const computedShippingFee = calculateShippingFee(subtotal);

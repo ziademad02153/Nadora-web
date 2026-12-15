@@ -108,30 +108,30 @@ export default function ProductsShowcase() {
               </div>
               <div>
                 <h3 className="text-base sm:text-lg font-black text-[#050E26]">
-                  {lang === "ar" ? "عروض هدايا ديسمبر المجانية" : "December Free Gift Offers"}
+                  {lang === "ar" ? "عروض آخر السنة 2026 💙" : "Year-End 2026 Offers 💙"}
                 </h3>
                 <p className="text-xs font-medium text-[#55637A]">
                   {lang === "ar"
-                    ? "تُضاف الهدايا تلقائياً إلى سلة المشتريات عند تحقيق أي من الشروط التالية:"
-                    : "Gifts are automatically added to your cart when you meet any of these tiers:"}
+                    ? "التوصيل مجاناً لجميع المحافظات والدفع عند الاستلام — والخصم بيتحسب تلقائياً في السلة:"
+                    : "Free shipping nationwide & Cash on Delivery — multi-pack discounts apply automatically in cart:"}
                 </p>
               </div>
             </div>
             <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
               {(lang === "ar"
                 ? [
-                    { buy: "4 عبوات جل", gift: "عبوة جل هدية" },
-                    { buy: "3 عبوات ملح سادة", gift: "عبوة ملح سادة هدية" },
-                    { buy: "3 عبوات ملح ليمون", gift: "عبوة ملح سادة هدية" },
-                    { buy: "مجموعة + أي منتج آخر", gift: "عبوة ملح سادة هدية" },
-                    { buy: "مجموعتان (سادة أو ليمون)", gift: "عبوة ملح سادة هدية" },
+                    { buy: "مجموعة جل + ملح سادة", gift: "1 بـ 380 ج • 2 بـ 630 ج" },
+                    { buy: "مجموعة جل + ملح ليمون", gift: "1 بـ 395 ج • 2 بـ 660 ج" },
+                    { buy: "عبوة مسحوق الجل", gift: "1 بـ 240 • 2 بـ 420 • 3 بـ 510 ج" },
+                    { buy: "ملح سادة", gift: "1 بـ 200 • 2 بـ 350 • 3 بـ 450 ج" },
+                    { buy: "ملح ليمون", gift: "1 بـ 220 • 2 بـ 370 • 3 بـ 460 ج" },
                   ]
                 : [
-                    { buy: "4 Gel Bottles", gift: "Free Gel Bottle" },
-                    { buy: "3 Classic Salt", gift: "Free Classic Salt" },
-                    { buy: "3 Lemon Salt", gift: "Free Classic Salt" },
-                    { buy: "Bundle + Any Product", gift: "Free Classic Salt" },
-                    { buy: "2 Bundles (Any)", gift: "Free Classic Salt" },
+                    { buy: "Classic Bundle", gift: "1: 380 • 2: 630 EGP" },
+                    { buy: "Lemon Bundle", gift: "1: 395 • 2: 660 EGP" },
+                    { buy: "Dishwasher Gel", gift: "1: 240 • 2: 420 • 3: 510 EGP" },
+                    { buy: "Classic Salt", gift: "1: 200 • 2: 350 • 3: 450 EGP" },
+                    { buy: "Lemon Salt", gift: "1: 220 • 2: 370 • 3: 460 EGP" },
                   ]
               ).map((offer, idx) => (
                 <div

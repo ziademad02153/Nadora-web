@@ -59,8 +59,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       ar: "منظف + ملمع • بديل للكبسولات والبودر • يكفي +40 غسلة • يحتاج إلى وجود ملح",
       en: "Detergent + Rinse Aid • Replaces Capsules & Powder • 40+ Washes",
     },
-    price: 170,
-    compareAtPrice: 200,
+    price: 240,
     weightOrVolume: {
       ar: "750 مل",
       en: "750 ml",
@@ -113,8 +112,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       ar: "كريستالات عالية النقاء • حماية من الترسبات الكلسية",
       en: "High-Purity Crystals • Anti-Limescale Protection",
     },
-    price: 130,
-    compareAtPrice: 150,
+    price: 200,
     weightOrVolume: {
       ar: "1.5 كجم",
       en: "1.5 KG",
@@ -166,8 +164,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       ar: "حماية من التجيير + انتعاش الليمون الطبيعي",
       en: "Anti-Limescale + Fresh Lemon Zest",
     },
-    price: 140,
-    compareAtPrice: 170,
+    price: 220,
     weightOrVolume: {
       ar: "1.5 كجم",
       en: "1.5 KG",
@@ -219,8 +216,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       ar: "عرض التوفير • عبوة جل 750 مل + عبوة ملح 1.5 كجم",
       en: "Value Pack • 750 ml Gel + 1.5 KG Salt",
     },
-    price: 280,
-    compareAtPrice: 330,
+    price: 380,
     weightOrVolume: {
       ar: "2.3 كجم",
       en: "2.3 KG",
@@ -273,8 +269,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       ar: "عرض خاص • جل 750 مل + ملح برائحة الليمون 1.5 كجم",
       en: "Special Offer • 750 ml Gel + 1.5 KG Lemon Salt",
     },
-    price: 300,
-    compareAtPrice: 370,
+    price: 395,
     weightOrVolume: {
       ar: "2.3 كجم",
       en: "2.3 KG",
@@ -337,15 +332,59 @@ export const SITE_DEFAULTS = {
 
 /**
  * Tiered shipping based on order subtotal before shipping:
- * - < 340 EGP: 75 EGP
- * - 340 to < 500 EGP: 50 EGP
- * - >= 500 EGP: 0 EGP (Free)
+/**
+ * Year-End 2026 Offer: Free shipping on all orders!
  */
-export function calculateShippingFee(subtotal: number): number {
-  if (subtotal <= 0) return 0;
-  if (subtotal < 340) return 75;
-  if (subtotal < 500) return 50;
+export function calculateShippingFee(_subtotal: number): number {
   return 0;
+}
+
+/**
+ * Year-End 2026 multi-pack pricing tiers per product.
+ */
+export function calculateCartItemTotal(
+  productId: string,
+  quantity: number,
+  unitPrice: number
+): number {
+  if (quantity <= 0) return 0;
+
+  // Classic Bundle: 1 = 380, 2 = 630
+  if (productId === "nadora-classic-bundle") {
+    const pairs = Math.floor(quantity / 2);
+    const rem = quantity % 2;
+    return pairs * 630 + rem * 380;
+  }
+
+  // Lemon Bundle: 1 = 395, 2 = 660
+  if (productId === "nadora-lemon-bundle") {
+    const pairs = Math.floor(quantity / 2);
+    const rem = quantity % 2;
+    return pairs * 660 + rem * 395;
+  }
+
+  // Gel: 1 = 240, 2 = 420, 3 = 510
+  if (productId === "nadora-dishwasher-gel") {
+    const threes = Math.floor(quantity / 3);
+    const rem = quantity % 3;
+    return threes * 510 + (rem === 2 ? 420 : rem === 1 ? 240 : 0);
+  }
+
+  // Classic Salt: 1 = 200, 2 = 350, 3 = 450
+  if (productId === "nadora-dishwasher-salt") {
+    const threes = Math.floor(quantity / 3);
+    const rem = quantity % 3;
+    return threes * 450 + (rem === 2 ? 350 : rem === 1 ? 200 : 0);
+  }
+
+  // Lemon Salt: 1 = 220, 2 = 370, 3 = 460
+  if (productId === "nadora-lemon-dishwasher-salt") {
+    const threes = Math.floor(quantity / 3);
+    const rem = quantity % 3;
+    return threes * 460 + (rem === 2 ? 370 : rem === 1 ? 220 : 0);
+  }
+
+  return unitPrice * quantity;
 }
 
 export interface EarnedGift {
