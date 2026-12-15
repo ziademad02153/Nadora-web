@@ -1,4 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { clientIp, isRateLimited } from "@/lib/order-security";
+
+const MAX_MESSAGE_CHARS = 1000;
 
 const SYSTEM_PROMPT = `أنت المساعد الذكي الرسمي لمتجر "نادورا" (NadoRa).
 التزم التزاماً تاماً بقواعد الرد وقاعدة المعرفة التالية (19 سؤال وجواب):
@@ -178,7 +181,22 @@ export async function POST(req: NextRequest) {
   let lastUserText = "";
   try {
     const body = await req.json();
-    const messages = Array.isArray(body?.messages) ? body.messages.slice(-8) : [];
+    // Only plain user/assistant turns are forwarded, so a visitor cannot add
+    // their own system instructions or send very long texts to the model.
+    const messages: { role: "user" | "assistant"; content: string }[] = (
+      Array.isArray(body?.messages) ? body.messages : []
+    )
+      .filter(
+        (m: { role?: unknown; content?: unknown }) =>
+          (m?.role === "user" || m?.role === "assistant") &&
+          typeof m?.content === "string" &&
+          m.content.trim().length > 0
+      )
+      .slice(-8)
+      .map((m: { role: "user" | "assistant"; content: string }) => ({
+        role: m.role,
+        content: m.content.slice(0, MAX_MESSAGE_CHARS),
+      }));
 
     if (messages.length === 0) {
       return NextResponse.json(
@@ -197,7 +215,7 @@ export async function POST(req: NextRequest) {
     }
 
     const apiKey = process.env.GROQ_API_KEY;
-    if (!apiKey) {
+    if (!apiKey || isRateLimited(`chat:${clientIp(req.headers)}`, 20, 10 * 60 * 1000)) {
       return NextResponse.json({ reply: getStaticFallbackReply(lastUserText) });
     }
 
