@@ -60,7 +60,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       en: "Detergent + Rinse Aid • Replaces Capsules & Powder • 40+ Washes",
     },
     price: 240,
-    compareAtPrice: 400,
+    compareAtPrice: 325,
     weightOrVolume: {
       ar: "750 مل",
       en: "750 ml",
@@ -114,7 +114,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       en: "High-Purity Crystals • Anti-Limescale Protection",
     },
     price: 200,
-    compareAtPrice: 335,
+    compareAtPrice: 275,
     weightOrVolume: {
       ar: "1.5 كجم",
       en: "1.5 KG",
@@ -167,7 +167,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       en: "Anti-Limescale + Fresh Lemon Zest",
     },
     price: 220,
-    compareAtPrice: 370,
+    compareAtPrice: 295,
     weightOrVolume: {
       ar: "1.5 كجم",
       en: "1.5 KG",
@@ -220,7 +220,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       en: "Value Pack • 750 ml Gel + 1.5 KG Salt",
     },
     price: 380,
-    compareAtPrice: 635,
+    compareAtPrice: 525,
     weightOrVolume: {
       ar: "2.3 كجم",
       en: "2.3 KG",
@@ -228,8 +228,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     washesCount: 40,
     stock: 80,
     badge: {
-      ar: "وفّر 50 ج.م",
-      en: "SAVE 50 EGP",
+      ar: "وفّر 145 ج.م",
+      en: "SAVE 145 EGP",
       tone: "leaf",
     },
     image: "/images/bundle-classic.jpg",
@@ -247,13 +247,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     },
     highlights: {
       ar: [
-        "خصم 50 ج.م عن الشراء الفردي",
+        "خصم 60 ج.م عن الشراء الفردي",
         "منظومة متكاملة: تنظيف + تلميع + حماية",
         "تكفي أكثر من 40 غسلة",
         "لا تحتاج شراء ملمع إضافي",
       ],
       en: [
-        "Save 50 EGP compared to single items",
+        "Save 60 EGP compared to single items",
         "Complete system: Clean + Shine + Protect",
         "Over 40 wash cycles",
         "No extra rinse aid needed",
@@ -274,7 +274,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       en: "Special Offer • 750 ml Gel + 1.5 KG Lemon Salt",
     },
     price: 395,
-    compareAtPrice: 660,
+    compareAtPrice: 550,
     weightOrVolume: {
       ar: "2.3 كجم",
       en: "2.3 KG",
@@ -282,8 +282,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     washesCount: 40,
     stock: 75,
     badge: {
-      ar: "الأكثر مبيعاً • وفّر 70 ج.م",
-      en: "BESTSELLER • SAVE 70 EGP",
+      ar: "الأكثر مبيعاً • وفّر 155 ج.م",
+      en: "BESTSELLER • SAVE 155 EGP",
       tone: "citrus",
     },
     image: "/images/bundle-lemon.jpg",
@@ -301,13 +301,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     },
     highlights: {
       ar: [
-        "خصم 40 ج.م على الباقة",
+        "خصم 65 ج.م عن الشراء الفردي",
         "انتعاش الليمون في كل دورة غسيل",
         "حماية كاملة للغسالة ولمعان للأكواب",
         "يكفي أكثر من 40 غسلة",
       ],
       en: [
-        "Save 40 EGP on the bundle",
+        "Save 65 EGP compared to single items",
         "Crisp lemon freshness every cycle",
         "Full machine protection & glass shine",
         "Over 40 wash cycles",
