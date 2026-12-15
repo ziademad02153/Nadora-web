@@ -92,7 +92,8 @@ create policy "Public can read settings" on public.site_settings for select usin
 -- Guest checkout: anyone can create an order. There is no public read policy:
 -- tracking goes through track_order(), which returns one order on an exact
 -- order number or phone match only.
-create policy "Guest can insert orders" on public.orders for insert with check (true);
+-- No public insert policy either: the API writes orders through
+-- insert_order() (see supabase/migrations/20261215_insert_order_function.sql).
 
 create or replace function public.track_order(p_query text)
 returns setof public.orders

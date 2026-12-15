@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import { supabaseServer } from "@/lib/supabase-server";
 
 // Called by a Vercel cron (see vercel.json) every 3 days so the free
 // Supabase project keeps seeing activity and is not auto-paused.
@@ -12,11 +12,11 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ ok: false }, { status: 401 });
   }
 
-  if (!isSupabaseConfigured || !supabase) {
+  if (!supabaseServer) {
     return NextResponse.json({ ok: false, configured: false }, { status: 503 });
   }
 
-  const { error } = await supabase
+  const { error } = await supabaseServer
     .from("orders")
     .select("id", { count: "exact", head: true });
 
