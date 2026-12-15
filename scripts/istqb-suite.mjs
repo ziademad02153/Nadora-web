@@ -92,10 +92,10 @@ async function run() {
     floor: "2",
     apartment: "4",
     paymentMethod: "cod",
-    subtotal: 170,
+    subtotal: 240,
     discount: 0,
-    shippingFee: 75,
-    total: 245,
+    shippingFee: 0,
+    total: 240,
     items: [{ productId: "nadora-gel-750", sku: "bo-2123231", nameEn: "NadoRa Gel", nameAr: "جل نادورا", quantity: 1, price: 170 }],
   };
   const postOrder = (patch) =>
