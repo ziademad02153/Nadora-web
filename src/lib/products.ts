@@ -60,6 +60,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       en: "Detergent + Rinse Aid • Replaces Capsules & Powder • 40+ Washes",
     },
     price: 240,
+    compareAtPrice: 400,
     weightOrVolume: {
       ar: "750 مل",
       en: "750 ml",
@@ -113,6 +114,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       en: "High-Purity Crystals • Anti-Limescale Protection",
     },
     price: 200,
+    compareAtPrice: 335,
     weightOrVolume: {
       ar: "1.5 كجم",
       en: "1.5 KG",
@@ -165,6 +167,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       en: "Anti-Limescale + Fresh Lemon Zest",
     },
     price: 220,
+    compareAtPrice: 370,
     weightOrVolume: {
       ar: "1.5 كجم",
       en: "1.5 KG",
@@ -217,6 +220,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       en: "Value Pack • 750 ml Gel + 1.5 KG Salt",
     },
     price: 380,
+    compareAtPrice: 635,
     weightOrVolume: {
       ar: "2.3 كجم",
       en: "2.3 KG",
@@ -270,6 +274,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       en: "Special Offer • 750 ml Gel + 1.5 KG Lemon Salt",
     },
     price: 395,
+    compareAtPrice: 660,
     weightOrVolume: {
       ar: "2.3 كجم",
       en: "2.3 KG",

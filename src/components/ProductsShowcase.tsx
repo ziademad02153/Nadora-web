@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Plus, Eye, Sparkles, Gift } from "lucide-react";
+import { Plus, Eye, Sparkles, Gift, Truck } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { ProductCategory } from "@/lib/products";
 import Product3DStage from "./Product3DStage";
@@ -96,6 +96,33 @@ export default function ProductsShowcase() {
                 </button>
               );
             })}
+          </div>
+        </div>
+
+        {/* Festive New Year 2026 Free Shipping Banner */}
+        <div className="mb-8 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#050E26] via-[#0B2259] to-[#050E26] px-5 py-3.5 text-white shadow-md ring-1 ring-[#F5C438]/30">
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F5C438] text-[#050E26] shadow-xs">
+              <Sparkles className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="text-sm font-black text-[#F5C438]">
+                {lang === "ar"
+                  ? "عروض رأس السنة 2026 ✨ خصومات حتى 40%"
+                  : "New Year 2026 Offers ✨ Up to 40% Off"}
+              </p>
+              <p className="text-xs font-medium text-white/80">
+                {lang === "ar"
+                  ? "لفترة محدودة على جميع منتجات ومجموعات نادورا"
+                  : "Limited-time offers on all NadoRa products & bundles"}
+              </p>
+            </div>
+          </div>
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#1FA44B] px-4 py-1.5 text-xs font-black text-white shadow-xs whitespace-nowrap">
+            <Truck className="h-4 w-4" />
+            <span>
+              {lang === "ar" ? "توصيل مجاني لجميع المحافظات" : "FREE Shipping Nationwide"}
+            </span>
           </div>
         </div>
 
