@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Plus, Eye, Sparkles, Gift, Truck } from "lucide-react";
+import { Plus, Eye, Sparkles, Truck } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { ProductCategory } from "@/lib/products";
 import Product3DStage from "./Product3DStage";
@@ -98,67 +98,6 @@ export default function ProductsShowcase() {
             })}
           </div>
         </div>
-
-        {/* New Year 2026 Banner */}
-        <div className="mx-auto mb-8 max-w-3xl overflow-hidden rounded-3xl border border-[#F5C438]/35 shadow-xl">
-          <img
-            src="/images/newyear-2026-banner.jpg"
-            alt="عروض رأس السنة - خصم 40% على جميع منتجات نادورا - توصيل مجاني لجميع المحافظات"
-            className="block w-full h-auto object-cover"
-          />
-        </div>
-
-        {/* December Gift Offers Banner (shown in Offers & Bundles) */}
-        {filter === "bundle" && (
-          <div className="mb-8 rounded-3xl border border-[#1FA44B]/25 bg-gradient-to-br from-[#F0FDF4] via-white to-[#FFFBEB] p-5 sm:p-6 shadow-xs">
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1FA44B] text-white shadow-xs">
-                <Gift className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="text-base sm:text-lg font-black text-[#050E26]">
-                  {lang === "ar" ? "عروض آخر السنة 2026 💙" : "Year-End 2026 Offers 💙"}
-                </h3>
-                <p className="text-xs font-medium text-[#55637A]">
-                  {lang === "ar"
-                    ? "التوصيل مجاناً لجميع المحافظات والدفع عند الاستلام — والخصم بيتحسب تلقائياً في السلة:"
-                    : "Free shipping nationwide & Cash on Delivery — multi-pack discounts apply automatically in cart:"}
-                </p>
-              </div>
-            </div>
-            <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
-              {(lang === "ar"
-                ? [
-                    { buy: "مجموعة جل + ملح سادة", gift: "1 بـ 380 ج • 2 بـ 630 ج" },
-                    { buy: "مجموعة جل + ملح ليمون", gift: "1 بـ 395 ج • 2 بـ 660 ج" },
-                    { buy: "عبوة مسحوق الجل", gift: "1 بـ 240 • 2 بـ 420 • 3 بـ 510 ج" },
-                    { buy: "ملح سادة", gift: "1 بـ 200 • 2 بـ 350 • 3 بـ 450 ج" },
-                    { buy: "ملح ليمون", gift: "1 بـ 220 • 2 بـ 370 • 3 بـ 460 ج" },
-                  ]
-                : [
-                    { buy: "Classic Bundle", gift: "1: 380 • 2: 630 EGP" },
-                    { buy: "Lemon Bundle", gift: "1: 395 • 2: 660 EGP" },
-                    { buy: "Dishwasher Gel", gift: "1: 240 • 2: 420 • 3: 510 EGP" },
-                    { buy: "Classic Salt", gift: "1: 200 • 2: 350 • 3: 450 EGP" },
-                    { buy: "Lemon Salt", gift: "1: 220 • 2: 370 • 3: 460 EGP" },
-                  ]
-              ).map((offer, idx) => (
-                <div
-                  key={idx}
-                  className="flex flex-col justify-between rounded-2xl border border-[#1FA44B]/20 bg-white p-3.5 shadow-2xs"
-                >
-                  <span className="text-xs font-extrabold text-[#050E26]">
-                    {offer.buy}
-                  </span>
-                  <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-black text-[#1FA44B]">
-                    <Gift className="h-3.5 w-3.5 shrink-0" />
-                    {offer.gift}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
 
         {/* Product Grid */}
         <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
