@@ -100,7 +100,7 @@ export default function ProductsShowcase() {
         </div>
 
         {/* New Year 2026 Banner */}
-        <div className="mb-8 overflow-hidden rounded-3xl border border-[#F5C438]/35 shadow-2xl">
+        <div className="mx-auto mb-8 max-w-3xl overflow-hidden rounded-3xl border border-[#F5C438]/35 shadow-xl">
           <img
             src="/images/newyear-2026-banner.jpg"
             alt="عروض رأس السنة - خصم 40% على جميع منتجات نادورا - توصيل مجاني لجميع المحافظات"
